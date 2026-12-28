@@ -1,0 +1,66 @@
+[
+  {
+    "date": "2020-03-11",
+    "label": "11 March 2020",
+    "title": "COVID lockdown",
+    "note": "Denmark shuts down, but home prices keep climbing. Flats gain 16% by mid-2021.",
+    "anchor": "middle",
+    "row": 0
+  },
+  {
+    "date": "2022-02-24",
+    "label": "24 February 2022",
+    "title": "War in Ukraine",
+    "note": "Russia invades. Energy gets much more expensive and mortgage rates climb.",
+    "anchor": "end",
+    "row": 0
+  },
+  {
+    "date": "2022-07-21",
+    "label": "21 July 2022",
+    "title": "Rates go up",
+    "note": "The central bank makes its first increase. Mortgages get more expensive and home prices start to fall.",
+    "anchor": "start",
+    "row": 1
+  },
+  {
+    "date": "2022-10-15",
+    "label": "October 2022",
+    "title": "Inflation peaks",
+    "note": "Food, energy and most other things cost much more. Flat prices hit their low point.",
+    "anchor": "start",
+    "row": 2
+  },
+  {
+    "date": "2024-01-01",
+    "label": "1 January 2024",
+    "title": "New housing tax",
+    "note": "Many flat buyers now pay more tax. Flat prices slip 2% that quarter.",
+    "anchor": "end",
+    "row": 0
+  },
+  {
+    "date": "2024-06-06",
+    "label": "6 June 2024",
+    "title": "First rate cut",
+    "note": "The central bank starts lowering rates. Flat prices have risen 32% since then.",
+    "anchor": "start",
+    "row": 1
+  },
+  {
+    "date": "2025-06-05",
+    "label": "5 June 2025",
+    "title": "Last cut",
+    "note": "The last in a year of rate cuts. Flat prices climb faster.",
+    "anchor": "start",
+    "row": 2
+  },
+  {
+    "date": "2026-06-11",
+    "label": "11 June 2026",
+    "title": "Rates up again",
+    "note": "The central bank starts raising rates. Flat prices in Copenhagen slip the next quarter.",
+    "anchor": "end",
+    "row": 0
+  }
+]

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does a home cost in Denmark?</title>
+  <meta name="description" content="Danish housing prices from 2018 to 2026: a price map, what moved the market, and a calculator that finds areas to fit your budget.">
+  <meta property="og:title" content="What does a home cost in Denmark?">
+  <meta property="og:description" content="Housing prices from 2018 to 2026, what moved the market, and what you could afford these days.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#C9E0EA">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <p id="notice" class="notice" role="alert" hidden></p>
+
+  <header class="hero">
+    <div class="wrap hero-row">
+      <h1>What does a home cost in Denmark?</h1>
+      <div class="sign">
+        <p class="sign-top">Housing prices, 2018 to 2026</p>
+        <div class="sign-body">
+          <p>An analysis of what made the market change.</p>
+          <p class="sign-question">What could you afford these days?</p>
+        </div>
+      </div>
+    </div>
+    <svg id="street" class="street" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </header>
+
+  <main id="main">
+    <div class="wrap board">
+      <section class="card map-card" aria-labelledby="map-title">
+        <div class="card-head">
+          <h2 id="map-title">Price by municipality</h2>
+          <div class="toggle" role="group" aria-label="Type of home" id="type-toggle">
+            <button type="button" data-type="house" class="is-house">Houses</button>
+            <button type="button" data-type="flat" class="is-flat">Flats</button>
+          </div>
+        </div>
+        <svg id="map" class="map" viewBox="0 0 606 735" role="img" aria-label="Map of Denmark coloured by price per square metre. Prices are highest around Copenhagen and lowest on Lolland and in west Jutland. Use the Area menu to pick a municipality."></svg>
+        <div id="legend" class="legend"></div>
+      </section>
+
+      <div class="side">
+        <section class="card" aria-label="Typical home price">
+          <label class="area">Area <select id="area"></select></label>
+          <div class="prices">
+            <div class="price">
+              <p class="price-label house"><svg width="30" height="32" viewBox="0 0 60 64" aria-hidden="true"><path d="M42 8h7v14h-7z" fill="#14303F"/><path d="M30 4 58 28H2z" fill="#8C2F1A"/><path d="M8 28h44v34H8z" fill="#C4472B"/><path d="M14 36h11v11H14zM35 36h11v11H35z" fill="#FBE7B8"/><path d="M26 46h9v16h-9z" fill="#14303F"/></svg><span id="house-label"></span></p>
+              <p class="price-value" id="house-price" aria-live="polite"></p>
+              <p class="price-note" id="house-note"></p>
+              <label class="control">
+                <span class="spread"><span>House size</span><span id="size-value"></span></span>
+                <input id="size" type="range" min="60" max="300" step="5">
+                <span class="spread range-ends"><span>60 m²</span><span>300 m²</span></span>
+              </label>
+            </div>
+            <div class="price">
+              <p class="price-label flat"><svg width="30" height="32" viewBox="0 0 60 64" aria-hidden="true"><path d="M8 2h44v4H8z" fill="#123A6B"/><path d="M10 6h40v56H10z" fill="#1F5FA8"/><path d="M15 11h8v8h-8zM26 11h8v8h-8zM37 11h8v8h-8zM15 23h8v8h-8zM26 23h8v8h-8zM37 23h8v8h-8zM15 35h8v8h-8zM26 35h8v8h-8zM37 35h8v8h-8z" fill="#FBE7B8"/><path d="M25 48h10v14H25z" fill="#14303F"/></svg><span id="flat-label"></span></p>
+              <p class="price-value" id="flat-price" aria-live="polite"></p>
+              <p class="price-note" id="flat-note"></p>
+              <div class="control">
+                <span id="rooms-title">Rooms in the flat</span>
+                <div class="toggle wide" role="group" aria-labelledby="rooms-title" id="rooms">
+                  <button type="button" data-rooms="1" class="is-flat">1</button>
+                  <button type="button" data-rooms="2" class="is-flat">2</button>
+                  <button type="button" data-rooms="3" class="is-flat">3</button>
+                  <button type="button" data-rooms="4" class="is-flat">4</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card chart-card" aria-labelledby="chart-title">
+          <h2 id="chart-title"></h2>
+          <div class="chart-controls">
+          <div class="toggle" role="group" aria-label="Area shown in the chart" id="scope-toggle">
+            <button type="button" data-scope="denmark">All of Denmark</button>
+            <button type="button" data-scope="area" id="scope-area"></button>
+          </div>
+          <div class="toggle" role="group" aria-label="Chart scale" id="scale-toggle">
+            <button type="button" data-scale="price">Kr. per m²</button>
+            <button type="button" data-scale="growth">Growth</button>
+          </div>
+          </div>
+          <p class="readout" id="readout"></p>
+          <div class="chart-scroll"><svg id="chart" class="chart" viewBox="0 -50 760 450" role="img"></svg></div>
+        </section>
+      </div>
+
+      <section class="card events" aria-labelledby="events-title">
+        <h2 id="events-title">What happened along the way</h2>
+        <ol id="events"></ol>
+      </section>
+    </div>
+
+    <section class="band blue" aria-labelledby="space-title">
+      <div class="wrap">
+        <h2 id="space-title">How much space does 3 million kr. buy?</h2>
+        <p class="lead">Floor plans drawn to the same scale, using the average price of <span class="type-word">houses</span> in each city. The bed is a normal double, 140 × 200 cm.</p>
+        <div id="plans" class="plans"></div>
+      </div>
+    </section>
+
+    <section class="band yellow" aria-labelledby="calc-title">
+      <div class="wrap calc">
+        <form class="calc-form" id="calc-form">
+          <h2 id="calc-title">Home price calculator</h2>
+          <p class="lead">Enter what you would pay and the size you need. You get the six closest matches in Denmark.</p>
+          <div class="fields">
+            <label>Budget, million kr. <input id="calc-budget" type="number" inputmode="decimal" min="0.5" max="50" step="0.1" value="2.5"></label>
+            <label>Size, m² <input id="calc-size" type="number" inputmode="numeric" min="20" max="400" step="5" value="120"></label>
+          </div>
+          <div class="toggle wide" role="group" aria-label="Type of home to search" id="calc-type">
+            <button type="button" data-kind="both">Either</button>
+            <button type="button" data-kind="house">House</button>
+            <button type="button" data-kind="flat">Flat</button>
+          </div>
+          <p class="small">Estimates from average prices per m². Real homes vary with condition.</p>
+        </form>
+        <div class="card results">
+          <div class="results-list">
+            <p id="calc-message" class="message" aria-live="polite"></p>
+            <div class="legend calc-legend"><span><i class="house"></i>House</span><span><i class="flat"></i>Flat</span></div>
+            <ol id="calc-results"></ol>
+          </div>
+          <svg id="calc-map" class="calc-map" viewBox="0 0 600 735" role="img" aria-label="Map of Denmark showing the matching areas"></svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap trio">
+      <section aria-labelledby="rank-title">
+        <div class="title-row">
+          <h2 id="rank-title">Dearest and cheapest</h2>
+          <span class="info"><button type="button" class="info-button" aria-label="Time period" aria-expanded="false" aria-describedby="rank-info">i</button><span class="info-tip" role="tooltip" id="rank-info"></span></span>
+        </div>
+        <p class="bar-head"><span class="type-word">houses</span><span>Kr. per m²</span></p>
+        <div id="rank"></div>
+      </section>
+      <section aria-labelledby="moves-title">
+        <div class="title-row">
+          <h2 id="moves-title">Biggest moves in a year</h2>
+          <span class="info"><button type="button" class="info-button" aria-label="Time period" aria-expanded="false" aria-describedby="moves-info">i</button><span class="info-tip" role="tooltip" id="moves-info"></span></span>
+        </div>
+        <div id="moves"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p class="wrap">Prices: Finans Danmark, Boligmarkedsstatistikken. Latest prices are for July to September 2026. Areas with fewer than five sales in a quarter have no published price. Typical home prices are estimates: the area's average price per m² times the size. Flat sizes are assumed to be 40, 60, 80 and 105 m² for 1 to 4 rooms. Events: <a href="https://www.altinget.dk/artikel/regeringen-lukker-store-dele-af-den-offentlige-sektor-ned">Altinget</a> (COVID lockdown), <a href="https://nationalbanken.dk/en/news-and-knowledge/publications-and-speeches/analysis/2024/the-ecb-s-new-monetary-policy-framework-has-no-impact-on-the-implementation-of-the-fixed-exchange-rate-policy">Danmarks Nationalbank</a> (rates go up), <a href="https://www.dst.dk/nyt/39964">Statistics Denmark</a> (inflation peaks), <a href="https://www.bolius.dk/nye-boligskatter-faar-salget-af-ejerlejligheder-til-at-dykke-99354">Bolius</a> (new housing tax), <a href="https://www.bloomberg.com/news/articles/2024-06-06/denmark-starts-easing-rates-matches-ecb-s-quarter-point-cut">Bloomberg</a> (first rate cut), <a href="https://www.doi.dk/en/ccs/artikel/nationalbanken-har-mere-end-halveret-renten-paa-et-aar">doi.dk</a> (last cut), <a href="https://nyheder.tv2.dk/business/2026-06-11-nationalbanken-haever-renten-hvilke-finter-kan-man-lave-paa-saadan-en-rentestigning">TV 2</a> (rates up again). Municipal borders: DAGI, simplified; Bornholm is moved to fit.</p>
+  </footer>
+
+  <noscript><p class="notice">This page needs JavaScript to draw the map and charts.</p></noscript>
+  <script>
+    if (location.protocol === 'file:') {
+      var n = document.getElementById('notice');
+      n.hidden = false;
+      n.textContent = 'Browsers block the data files when this page is opened by double-clicking. Start a small local server instead: see "Run it on your computer" in README.md.';
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
