@@ -35,7 +35,10 @@
     <div class="wrap board">
       <section class="card map-card" aria-labelledby="map-title">
         <div class="card-head">
-          <h2 id="map-title">Price by municipality</h2>
+          <div class="title-row">
+            <h2 id="map-title">Price by municipality</h2>
+            <span class="info"><button type="button" class="info-button" aria-label="Time period" aria-expanded="false" aria-describedby="map-info">i</button><span class="info-tip" role="tooltip" id="map-info"></span></span>
+          </div>
           <div class="toggle" role="group" aria-label="Type of home" id="type-toggle">
             <button type="button" data-type="house" class="is-house">Houses</button>
             <button type="button" data-type="flat" class="is-flat">Flats</button>
@@ -47,7 +50,10 @@
 
       <div class="side">
         <section class="card" aria-label="Typical home price">
-          <label class="area">Area <select id="area"></select></label>
+          <div class="area-row">
+            <label class="area">Area <select id="area"></select></label>
+            <span class="info"><button type="button" class="info-button" aria-label="Time period" aria-expanded="false" aria-describedby="prices-info">i</button><span class="info-tip" role="tooltip" id="prices-info"></span></span>
+          </div>
           <div class="prices">
             <div class="price">
               <p class="price-label house"><svg width="30" height="32" viewBox="0 0 60 64" aria-hidden="true"><path d="M42 8h7v14h-7z" fill="#14303F"/><path d="M30 4 58 28H2z" fill="#8C2F1A"/><path d="M8 28h44v34H8z" fill="#C4472B"/><path d="M14 36h11v11H14zM35 36h11v11H35z" fill="#FBE7B8"/><path d="M26 46h9v16h-9z" fill="#14303F"/></svg><span id="house-label"></span></p>

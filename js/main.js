@@ -51,11 +51,14 @@ function drawPlans(areas) {
   }));
 }
 
-// Fills the info tips with the quarters the rankings use, and opens them on click or tap.
+// Fills the info tips with the quarters the figures use, and opens them on click or tap.
 function setUpInfo(latest) {
   const [year, quarter] = latest.split('-');
   const period = (y) => `${MONTHS[quarter]} ${y}`;
-  $('rank-info').textContent = `Average price per m² in ${period(year)}, the latest quarter with published prices.`;
+  const latestText = `Average price per m² in ${period(year)}, the latest quarter with published prices.`;
+  $('map-info').textContent = latestText;
+  $('prices-info').textContent = `Estimated from the average price per m² in ${period(year)}, the latest quarter with published prices, times the size of the home.`;
+  $('rank-info').textContent = latestText;
   $('moves-info').textContent = `Change in average price per m² from ${period(year - 1)} to ${period(year)}.`;
   const infos = [...document.querySelectorAll('.info')];
   const setOpen = (info, open) => {
